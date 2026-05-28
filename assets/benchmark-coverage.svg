@@ -1,0 +1,97 @@
+<svg width="680" height="482" viewBox="0 0 680 482" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Benchmark coverage: InclusionAI self-reported vs iAmBoosted independent</title>
+<desc>Matrix of which benchmarks InclusionAI reported for Ling-mini-2.0 and Ring-mini-2.0 versus which benchmarks were run independently. Only MMLU-Pro (Ling) and GPQA (Ring) overlap.</desc>
+
+<rect x="276" y="104" width="108" height="312" rx="8" fill="#D85A30" opacity="0.08"/>
+<rect x="476" y="104" width="108" height="312" rx="8" fill="#1D9E75" opacity="0.08"/>
+
+<text x="330" y="44" text-anchor="middle" font-size="14" font-weight="500" fill="#8b8b85">InclusionAI</text>
+<text x="330" y="62" text-anchor="middle" font-size="12" fill="#8b8b85">self-reported (vendor)</text>
+<text x="530" y="44" text-anchor="middle" font-size="14" font-weight="500" fill="#8b8b85">iAmBoosted</text>
+<text x="530" y="62" text-anchor="middle" font-size="12" fill="#8b8b85">independent run</text>
+
+<text x="44" y="86" text-anchor="start" font-size="12" fill="#8b8b85">Benchmark</text>
+<text x="300" y="86" text-anchor="middle" font-size="12" fill="#8b8b85">Ling</text>
+<text x="360" y="86" text-anchor="middle" font-size="12" fill="#8b8b85">Ring</text>
+<text x="500" y="86" text-anchor="middle" font-size="12" fill="#8b8b85">Ling</text>
+<text x="560" y="86" text-anchor="middle" font-size="12" fill="#8b8b85">Ring</text>
+
+<line x1="40" y1="96" x2="620" y2="96" stroke="#8b8b85" stroke-width="0.5" opacity="0.4"/>
+
+<text x="44" y="120" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">MMLU-Pro</text>
+<circle cx="300" cy="120" r="6" fill="#D85A30"/>
+<circle cx="360" cy="120" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="120" r="6" fill="#1D9E75"/>
+<circle cx="560" cy="120" r="6" fill="#1D9E75"/>
+
+<text x="44" y="148" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">GPQA Diamond</text>
+<circle cx="300" cy="148" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="360" cy="148" r="6" fill="#D85A30"/>
+<circle cx="500" cy="148" r="6" fill="#1D9E75"/>
+<circle cx="560" cy="148" r="6" fill="#1D9E75"/>
+
+<text x="44" y="176" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">GSM8K</text>
+<circle cx="300" cy="176" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="360" cy="176" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="176" r="6" fill="#1D9E75"/>
+<circle cx="560" cy="176" r="6" fill="#1D9E75"/>
+
+<text x="44" y="204" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">HumanEval</text>
+<circle cx="300" cy="204" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="360" cy="204" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="204" r="6" fill="#1D9E75"/>
+<circle cx="560" cy="204" r="6" fill="#1D9E75"/>
+
+<text x="44" y="232" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">AIME 2024</text>
+<circle cx="300" cy="232" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="360" cy="232" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="232" r="6" fill="#1D9E75"/>
+<circle cx="560" cy="232" r="6" fill="#1D9E75"/>
+
+<text x="44" y="260" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">AIME 2025</text>
+<circle cx="300" cy="260" r="6" fill="#D85A30"/>
+<circle cx="360" cy="260" r="6" fill="#D85A30"/>
+<circle cx="500" cy="260" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="560" cy="260" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+
+<text x="44" y="288" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">LiveCodeBench</text>
+<circle cx="300" cy="288" r="6" fill="#D85A30"/>
+<circle cx="360" cy="288" r="6" fill="#D85A30"/>
+<circle cx="500" cy="288" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="560" cy="288" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+
+<text x="44" y="316" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">CodeForces</text>
+<circle cx="300" cy="316" r="6" fill="#D85A30"/>
+<circle cx="360" cy="316" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="316" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="560" cy="316" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+
+<text x="44" y="344" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">HMMT 2025</text>
+<circle cx="300" cy="344" r="6" fill="#D85A30"/>
+<circle cx="360" cy="344" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="344" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="560" cy="344" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+
+<text x="44" y="372" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">Humanity's Last Exam</text>
+<circle cx="300" cy="372" r="6" fill="#D85A30"/>
+<circle cx="360" cy="372" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="500" cy="372" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="560" cy="372" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+
+<text x="44" y="400" text-anchor="start" font-size="14" fill="#8b8b85" dominant-baseline="central">ARC-AGI-v1</text>
+<circle cx="300" cy="400" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="360" cy="400" r="6" fill="#D85A30"/>
+<circle cx="500" cy="400" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<circle cx="560" cy="400" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+
+<line x1="40" y1="416" x2="620" y2="416" stroke="#8b8b85" stroke-width="0.5" opacity="0.4"/>
+
+<circle cx="50" cy="440" r="6" fill="#D85A30"/>
+<text x="62" y="440" text-anchor="start" font-size="12" fill="#8b8b85" dominant-baseline="central">InclusionAI self-reported</text>
+<circle cx="290" cy="440" r="6" fill="#1D9E75"/>
+<text x="302" y="440" text-anchor="start" font-size="12" fill="#8b8b85" dominant-baseline="central">iAmBoosted independent</text>
+<circle cx="500" cy="440" r="6" fill="none" stroke="#8b8b85" stroke-width="1" opacity="0.45"/>
+<text x="512" y="440" text-anchor="start" font-size="12" fill="#8b8b85" dominant-baseline="central">Not tested</text>
+
+<text x="44" y="466" text-anchor="start" font-size="12" fill="#8b8b85" dominant-baseline="central">Direct overlap: MMLU-Pro (Ling) and GPQA (Ring) only. AIME differs by year (2024 vs 2025) - not comparable.</text>
+</svg>

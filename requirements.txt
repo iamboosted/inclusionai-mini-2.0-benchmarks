@@ -1,0 +1,10 @@
+# Core — the transformers pin is mandatory for bailing_moe (see evaluations/).
+# 4.57.0 is the last 4.x where ROPE_INIT_FUNCTIONS['default'], is_torch_fx_available,
+# and dynamic_rope_update all coexist. Newer/older versions fail to load the model.
+transformers==4.57.0
+vllm==0.10.0
+accelerate
+datasets
+huggingface_hub
+hf_transfer
+# lm-evaluation-harness is installed separately from source (see README).
