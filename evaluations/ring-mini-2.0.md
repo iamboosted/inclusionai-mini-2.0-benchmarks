@@ -6,19 +6,30 @@
 
 ---
 
+> **Correction (June 2026).** Re-examination of the raw outputs shows the apparent
+> Ring-vs-Ling regressions below are evaluation artifacts and noise, not capability
+> differences. The AIME 10.0% is invalid: at 8192 tokens, 14/30 responses never closed
+> `</think>`, the median response was ~19k characters, all correct answers came from runs
+> that finished, and early "ANSWER:" blurts corrupt extraction on truncated runs (n=30).
+> HumanEval 65.24% ±3.73% is within ~1.4 stderr of Ling's 72.56% — not significant. GPQA is
+> loglikelihood, where reasoning gives no benefit by construction. GSM8K and MMLU-Pro overall
+> are within noise. The one finding with signal is the MMLU-Pro per-subject pattern (STEM up,
+> knowledge down). The earlier conclusions that reasoning RL "degrades code generation and
+> competition math" and that 1.4B is "below a reasoning threshold" are retracted.
+
 ## TL;DR
 
-Ring-mini-2.0 is the reasoning-optimized variant of Ling-mini-2.0, sharing the same 16B/1.4B-active MoE architecture but trained with Long-CoT SFT, RLVR (Reinforcement Learning with Verifiable Rewards), and RLHF. We benchmarked it on the same five tasks as Ling-mini-2.0 to isolate the impact of reasoning optimization. The results reveal clear tradeoffs: Ring gains on STEM reasoning subjects but loses on code generation and — surprisingly — competition math.
+Ring-mini-2.0 is the reasoning-optimized variant of Ling-mini-2.0, sharing the same 16B/1.4B-active MoE architecture but trained with Long-CoT SFT, RLVR (Reinforcement Learning with Verifiable Rewards), and RLHF. We benchmarked it on the same five tasks as Ling-mini-2.0 to isolate the impact of reasoning optimization. The results show one real signal — a STEM-vs-knowledge tradeoff inside MMLU-Pro — while the apparent code and competition-math regressions turn out to be evaluation artifacts and noise (see correction above).
 
 | Benchmark | Ring-mini-2.0 | Ling-mini-2.0 | Delta | Notes |
 |---|---|---|---|---|
 | GPQA Diamond (0-shot) | **37.88%** | 37.88% | 0.00% | Loglikelihood — no generation, no reasoning advantage |
 | GSM8K (5-shot, strict) | 79.76% | **80.89%** | -1.13% | Within margin of error |
 | MMLU-Pro (5-shot) | **54.52%** | 53.34% | +1.18% | STEM subjects up, humanities down (see breakdown) |
-| HumanEval (pass@1) | 65.24% | **72.56%** | -7.32% | Reasoning training hurt code generation |
-| AIME 2024 (0-shot) | 10.0% (3/30) | **16.7%** (5/30) | -6.7% | Reasoning chains truncated; see methodology section |
+| HumanEval (pass@1) | 65.24% | **72.56%** | -7.32% | Within ~1.4 stderr — not significant (n=164) |
+| AIME 2024 (0-shot) | 10.0% (3/30) | **16.7%** (5/30) | -6.7% | Invalid: 14/30 truncated at 8192 tok; see below |
 
-**Key finding:** At 1.4B active parameters, reasoning RL training produces narrow gains on STEM knowledge tasks but degrades performance on code generation and competition math. The model learns to *attempt* chain-of-thought reasoning but lacks the capacity to reliably converge on correct answers for hard problems.
+**Key finding:** At 1.4B active parameters, reasoning RL training produces a measurable STEM-vs-knowledge shift inside MMLU-Pro (Math/Chemistry/Physics up ~8–10%, knowledge subjects down ~4–6%). The apparent losses on code (HumanEval) and competition math (AIME) are *not* supported: the HumanEval gap is within noise, and the AIME run is invalidated by reasoning-chain truncation (see the AIME section). No net capability regression can be claimed from this data.
 
 ---
 
@@ -109,7 +120,7 @@ Marginally below Ling's 80.89% strict match. The difference (1.13%) is within th
 |---|---|---|
 | pass@1 | 65.24% | ±3.73% |
 
-Down 7.32% from Ling's 72.56%. The reasoning training degraded code generation capability. This is consistent with the MMLU-Pro pattern: RLVR training on math/reasoning tasks shifted the model's generation distribution away from clean, direct code output.
+Down 7.32% from Ling's 72.56% — but with stderr ±3.73% at n=164, this gap is roughly 1.4 standard errors (p≈0.15) and is not statistically significant. No code-generation regression can be claimed. Runs used raw completion with no chat template, and per-sample generations were not retained, so the failure distribution cannot be inspected post hoc.
 
 ---
 
@@ -160,17 +171,15 @@ Even at 8192 tokens, **14/30 responses still truncated** (did not close the `</t
 | Ring-mini-2.0 | 2048 | 1/30 = 3.3% (invalid) | 30/30 |
 | Ring-mini-2.0 | 8192 | 3/30 = 10.0% | 14/30 |
 
-**Interpretation:** At 1.4B active parameters, the non-reasoning model (Ling) that produces direct, concise answers outperforms the reasoning model (Ring) that attempts extended chain-of-thought. Ring's reasoning chains are verbose, frequently go off-track, and often fail to converge within practical token budgets. The model has learned the *form* of reasoning (think tags, step-by-step breakdown) but lacks the capacity to *execute* it reliably on competition-level mathematics.
-
-This finding suggests a minimum effective scale for reasoning models — 1.4B active parameters may be below the threshold where chain-of-thought reasoning provides net benefit on hard mathematical problems.
+**Interpretation:** This score does not measure Ring's competition-math ability. At 8192 tokens, 14 of 30 responses never closed their `</think>` block, the median response was ~19,000 characters, and all 3 correct answers came from runs that actually finished reasoning. Half the responses also emit an early "ANSWER:" guess that the extractor can pick up when the chain is truncated. With n=30 and the model needing well beyond 8192 tokens to converge, this is an evaluation-budget failure, not a capability result. A valid measurement would need a far larger token budget (and ideally multiple samples); InclusionAI's own generation-mode AIME 2025 figure of 74.06 pass@1 is far higher.
 
 ---
 
 ## Overall Assessment
 
-Ring-mini-2.0's RLVR training produced a **narrow, domain-specific improvement** on STEM reasoning within MMLU-Pro (+8–10% on Math, Chemistry, Physics) at the cost of degraded performance on code generation (-7.3% HumanEval), knowledge recall (-4–6% on Biology, Health, Engineering), and competition math (-6.7% AIME).
+Ring-mini-2.0's RLVR training produced a **measurable STEM-vs-knowledge shift** within MMLU-Pro: Math, Chemistry, and Physics up ~8–10%, knowledge-heavy subjects (Biology, Health, Engineering) down ~4–6%, for a net overall change within noise. That tradeoff is the one finding this run supports.
 
-The reasoning capability is real but insufficient at 1.4B active parameters. The model generates plausible chain-of-thought reasoning but frequently fails to converge, especially on problems requiring extended multi-step derivations (AIME). For users choosing between Ling-mini-2.0 and Ring-mini-2.0 at this scale, the non-reasoning variant (Ling) is the better general-purpose choice unless the specific use case is STEM question-answering.
+The other apparent differences do not hold up: the HumanEval gap is within ~1.4 standard errors of Ling, and the AIME run is invalidated by reasoning-chain truncation (14/30 unclosed at 8192 tokens). This evaluation did not give the reasoning variant a fair test on code or competition math — a proper comparison needs generation-mode scoring with a much larger token budget. No claim that reasoning RL is net-negative at this scale is warranted from this data.
 
 ---
 

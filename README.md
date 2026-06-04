@@ -34,13 +34,23 @@ publishes honest, reproducible numbers.
 All scores are single-run, BF16, no quantization. Full methodology, commands, and
 stderr in the per-model writeups.
 
+> **Correction (June 2026):** Two of Ring-mini-2.0's rows below do not reflect capability.
+> AIME (10.0%) is invalid — in the 8192-token run, 14/30 responses never closed `</think>`
+> (median response ~19k characters), so the model was cut off mid-reasoning; n=30 compounds it.
+> HumanEval (65.24% ±3.73%) is within ~1.4 standard errors of Ling and is not a significant
+> gap. GPQA is loglikelihood, where reasoning gives no benefit by construction. No code- or
+> competition-math regression is claimed. Full detail in the [Ring writeup](evaluations/ring-mini-2.0.md).
+
 | Benchmark | Ling-mini-2.0 | Ring-mini-2.0 |
 |---|:---:|:---:|
 | GPQA Diamond (0-shot, loglikelihood) | 37.88% | 37.88% |
 | GSM8K (5-shot, strict) | 80.89% | 79.76% |
 | MMLU-Pro (5-shot) | 53.34% | 54.52% |
-| HumanEval (pass@1) | 72.56% | 65.24% |
-| AIME 2024 (0-shot, greedy) | 16.7% | 10.0% |
+| HumanEval (pass@1) | 72.56% | 65.24% † |
+| AIME 2024 (0-shot, greedy) | 16.7% | 10.0% ‡ |
+
+† Within ~1.4 stderr of Ling — not a significant difference. ‡ Invalid: 14/30 responses
+truncated mid-reasoning at 8192 tokens (n=30). See correction above.
 
 Detailed writeups: [Ling-mini-2.0](./evaluations/ling-mini-2.0.md) ·
 [Ring-mini-2.0](./evaluations/ring-mini-2.0.md)
